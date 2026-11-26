@@ -131,6 +131,13 @@ ul{list-style:none}
 .site .s{color:rgba(11,11,11,.82);font-weight:600}
 .site .chev{opacity:1}
 
+/* Contagem da Live Shop no topo */
+.livebar{padding:calc(11px + env(safe-area-inset-top)) 12px 12px;background:#000;text-align:center;border-bottom:1px solid #3a0d0d}
+.lb-tag{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.lb-lbl{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#ff4a4a}
+.lb-clock{margin-top:2px;font-size:clamp(26px,9vw,38px);line-height:1.1;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ff2b2b;text-shadow:0 0 16px rgba(255,43,43,.65),0 0 34px rgba(255,43,43,.35)}
+.lb-lbl[hidden]{display:none}
+
 /* Rodapé */
 .foot{padding:18px 20px calc(22px + env(safe-area-inset-bottom));background:var(--soft);text-align:center;font-size:12px;line-height:1.6;color:var(--muted)}
 .hours{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
@@ -174,6 +181,13 @@ ul{list-style:none}
     </div>
   </a>
 
+  <!-- Live Shop: contagem regressiva no topo, some sozinha depois da live -->
+  <div class="livebar" id="evLive" role="timer" aria-label="Contagem para a Live Shop">
+    <div class="lb-tag"><i class="rec"></i><span id="evLiveTag">Live Shop · sábado, 28/11 · 19h30</span></div>
+    <div class="lb-lbl" id="evLbl">Faltam</div>
+    <div class="lb-clock" id="evClock"></div>
+  </div>
+
   <header class="hero">
     <div class="brand" role="img" aria-label="Belor">
       <svg class="crown" viewBox="-2 0 68 40" aria-hidden="true">
@@ -189,11 +203,6 @@ ul{list-style:none}
 
   <main class="sheet">
     <section class="agenda" id="agenda" aria-label="Novidades da semana">
-      <div class="ev live" id="evLive">
-        <span class="ev-tag"><i class="rec"></i><span id="evLiveTag">Live Shop</span></span>
-        <span class="ev-t" id="evLiveT">Sábado, 28/11 · 19h30</span>
-        <span class="ev-clock" id="evClock" aria-live="off"></span>
-      </div>
       <div class="ev doze" id="evDoze">
         <span class="ev-tag"><span id="evDozeTag">🎈 12 do 12 · dia 12/12</span></span>
         <span class="ev-t">Estoure o balão e ganhe um brinde</span>
@@ -317,18 +326,15 @@ ul{list-style:none}
   function agenda() {
     var now = Date.now(), br = new Date(now - 3 * 3600 * 1000), dia = dateKey(br);
     if (evL) {
-      var clock = document.getElementById("evClock");
+      var clock = document.getElementById("evClock"), lbl = document.getElementById("evLbl"), tg = document.getElementById("evLiveTag");
       if (now >= LIVE_FIM) tira(evL);
       else if (now >= LIVE_INI) {
-        evL.classList.add("hoje");
-        document.getElementById("evLiveTag").textContent = "Ao vivo agora";
-        document.getElementById("evLiveT").textContent = "A Live Shop está rolando";
-        clock.textContent = "";
+        tg.textContent = "Live Shop · ao vivo agora"; lbl.hidden = true; clock.textContent = "Rolando agora";
       } else {
-        if (dia === "2026-11-28") { evL.classList.add("hoje"); document.getElementById("evLiveTag").textContent = "Live Shop · hoje"; document.getElementById("evLiveT").textContent = "Hoje, às 19h30"; }
+        if (dia === "2026-11-28") tg.textContent = "Live Shop · hoje às 19h30";
         var diff = Math.max(0, Math.floor((LIVE_INI - now) / 1000));
         var d = Math.floor(diff / 86400), h = Math.floor(diff % 86400 / 3600), m = Math.floor(diff % 3600 / 60), sc = diff % 60;
-        clock.textContent = "Faltam " + (d ? d + "d " + pad(h) + "h " : h ? h + "h " : "") + pad(m) + "m " + pad(sc) + "s";
+        clock.textContent = (d ? d + "d " + pad(h) + "h " : h ? h + "h " : "") + pad(m) + "m " + pad(sc) + "s";
       }
     }
     if (evD) {
