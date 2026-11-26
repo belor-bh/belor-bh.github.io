@@ -157,7 +157,15 @@ ul{list-style:none}
 @keyframes shine{0%{transform:translateX(-130%)}40%,100%{transform:translateX(130%)}}
 @media (max-width:350px){.bf-cta-txt{display:none}.hero h1{font-size:24px}.wordmark{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.wa::after,.status.open .dot,.bf.live .bf-when::before{animation:none}}
-</style>
+.status{margin-top:0;color:#fff;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08)}
+.livebar{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:6px}
+.agenda{padding-top:2px;padding-bottom:44px}
+.mid{padding:34px 16px 36px;display:flex;flex-direction:column;align-items:center;gap:11px}
+.mid-row{display:flex;align-items:center;gap:14px;width:100%}
+.mid-row i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.mid-row i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.mid .crown{width:34px;height:20px}
+.mid .wordmark{font-size:26px}.mid{background:#000}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -194,17 +202,11 @@ ul{list-style:none}
     <div class="lb-clock" id="evClock"></div>
   </div>
 
-  <header class="hero">
-    <div class="brand" role="img" aria-label="Belor">
-      <svg class="crown" viewBox="-2 0 68 40" aria-hidden="true">
+  
+  <div class="mid"><div class="mid-row"><i></i><div class="brand" role="img" aria-label="Belor"><svg class="crown" viewBox="-2 0 68 40" aria-hidden="true">
         <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6ad"/><stop offset=".55" stop-color="#d4ad55"/><stop offset="1" stop-color="#9c772b"/></linearGradient></defs>
         <g fill="url(#gold)"><path d="M6 33L2 10l16 12L32 4l14 18 16-12-4 23z"/><rect x="6" y="35" width="52" height="4" rx="1.5"/><circle cx="2" cy="9" r="2.6"/><circle cx="32" cy="3.4" r="2.6"/><circle cx="62" cy="9" r="2.6"/></g>
-      </svg>
-      <span class="wordmark">BELOR</span>
-    </div>
-    <h1>Saia <em>trajado</em><br>da cabeça aos pés.</h1>
-  </header>
-
+      </svg><span class="wordmark">BELOR</span></div><i></i></div><p class="status" id="status" hidden><span class="dot"></span><span id="statusText"></span></p></div>
   <section class="agenda" id="agenda" aria-label="Novidades da semana">
       <div class="ev doze" id="evDoze">
         <span class="ev-promo">PROMOÇÃO</span>
