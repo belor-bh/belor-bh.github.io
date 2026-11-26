@@ -39,8 +39,8 @@ ul{list-style:none}
 .bf.live .bf-when::before{content:"";width:7px;height:7px;border-radius:50%;background:#c4161c;animation:pulse-red 1.4s infinite}
 
 /* Topo */
-.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:30px 20px 50px}
-.hero::before{content:"";position:absolute;left:50%;top:-30%;width:150%;height:110%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,162,74,.30),rgba(201,162,74,0) 72%);pointer-events:none}
+.hero{position:relative;overflow:hidden;background:#000;color:#fff;text-align:center;padding:20px 20px 22px}
+.hero::before{display:none;content:"";position:absolute;left:50%;top:-30%;width:150%;height:110%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,162,74,.30),rgba(201,162,74,0) 72%);pointer-events:none}
 .brand{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
 .crown{width:52px;height:31px}
 .wordmark{font-size:40px;line-height:1;font-weight:800;letter-spacing:.18em;padding-left:.18em;background:linear-gradient(180deg,#f7e6ad 0%,#d4ad55 55%,#9c772b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -118,10 +118,11 @@ ul{list-style:none}
 .ev.live .ev-s{color:rgba(255,255,255,.88)}
 .rec{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:recPulse 1.4s ease-out infinite}
 @keyframes recPulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
-.agenda{position:relative;z-index:1;margin:0 0 24px}
-.ev.doze{background:linear-gradient(180deg,#14100a,#000);color:#fff;border-radius:0;border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);text-align:center;padding:15px 16px}
-.ev.doze .ev-tag{justify-content:center;color:var(--gold-hi);font-size:12px}
-.ev.doze .ev-t{font-size:19px;color:#fff}
+.agenda{margin:0;padding:6px 0 46px;background:#000}
+.ev.doze{background:#000;color:#fff;border-radius:0;border:0;text-align:center;padding:6px 16px 0}
+.ev-promo{display:block;font-size:clamp(30px,10vw,40px);line-height:1.2;font-weight:800;letter-spacing:.06em;background:linear-gradient(180deg,#f7e6ad 0%,#d4ad55 60%,#9c772b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ev.doze .ev-tag{justify-content:center;margin-top:8px;color:#fff;font-size:12px}
+.ev.doze .ev-t{margin-top:8px;font-size:18px;color:#fff}
 .ev.doze .ev-s{color:var(--gold-hi);font-size:13px}
 .ev.hoje .ev-tag{color:#b3261e}
 .ev.live.hoje .ev-tag{color:var(--gold-hi)}
@@ -137,7 +138,7 @@ ul{list-style:none}
 .site .chev{opacity:1}
 
 /* Contagem da Live Shop no topo */
-.livebar{padding:calc(11px + env(safe-area-inset-top)) 12px 12px;background:#000;text-align:center;border-bottom:1px solid #3a0d0d}
+.livebar{padding:calc(11px + env(safe-area-inset-top)) 12px 12px;background:#000;text-align:center}
 .lb-tag{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .lb-lbl{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#ff4a4a}
 .lb-clock{margin-top:2px;font-size:clamp(26px,9vw,38px);line-height:1.1;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ff2b2b;text-shadow:0 0 16px rgba(255,43,43,.65),0 0 34px rgba(255,43,43,.35)}
@@ -208,7 +209,8 @@ ul{list-style:none}
 
   <section class="agenda" id="agenda" aria-label="Novidades da semana">
       <div class="ev doze" id="evDoze">
-        <span class="ev-tag"><span id="evDozeTag">🎈 12 do 12 · dia 12/12</span></span>
+        <span class="ev-promo">PROMOÇÃO</span>
+        <span class="ev-tag"><span id="evDozeTag">🎈 12 do 12 · dia 12/12 · dezembro</span></span>
         <span class="ev-t">Estoure o balão e ganhe um brinde</span>
         <span class="ev-s">Compras a partir de R$ 200 · Frete grátis</span>
       </div>
@@ -344,7 +346,7 @@ ul{list-style:none}
     }
     if (evD) {
       if (now >= DOZE_FIM) tira(evD);
-      else if (now >= DOZE_INI) { evD.classList.add("hoje"); document.getElementById("evDozeTag").textContent = "🎈 12 do 12 · é hoje"; }
+      else if (now >= DOZE_INI) { evD.classList.add("hoje"); document.getElementById("evDozeTag").textContent = "🎈 12 do 12 · é hoje · dezembro"; }
     }
     var ag = document.getElementById("agenda");
     if (ag && !ag.children.length) tira(ag);
