@@ -76,9 +76,7 @@ ul{list-style:none}
 .vip-list li{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.92)}
 .vip-list .i{width:15px;height:15px;margin-top:1px;stroke:var(--gold);stroke-width:3}
 
-.site{border:1.5px solid var(--ink)}
-.site .ic{background:var(--ink);color:#fff}
-.site .s,.map .s{color:var(--muted)}
+.map .s{color:var(--muted)}
 .map{background:var(--soft)}
 .map .ic{background:#fff;border:1px solid var(--line)}
 
@@ -102,6 +100,38 @@ ul{list-style:none}
 @media (prefers-reduced-motion:reduce){.som{animation:none}}
 .som.off{display:none}
 .prova figcaption{margin-top:10px;text-align:center;font-size:12px;line-height:1.4;font-weight:600;color:var(--muted)}
+
+
+/* Agenda: live shop e 12 do 12 */
+.agenda{display:flex;flex-direction:column;gap:10px}
+.ev{display:block;position:relative;overflow:hidden;padding:13px 14px;border-radius:16px}
+.ev:active{transform:scale(.985)}
+.ev-tag{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ev-t{display:block;margin-top:5px;font-size:17px;line-height:1.2;font-weight:800}
+.ev-s{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;font-weight:600}
+.ev-go{position:absolute;right:12px;top:50%;margin-top:-10px;width:20px;height:20px;opacity:.75}
+.ev.live{background:linear-gradient(150deg,#0b0b0b,#241a08);color:#fff;border:1px solid rgba(241,217,143,.55)}
+.ev.live .ev-tag{color:var(--gold-hi)}
+.ev.live .ev-s{color:rgba(255,255,255,.88)}
+.ev.live .ev-t{padding-right:26px}
+.rec{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:recPulse 1.4s ease-out infinite}
+@keyframes recPulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.ev.doze{background:#fff6dc;color:var(--ink);border:1.5px solid var(--gold)}
+.ev.doze .ev-tag{color:var(--gold-dk)}
+.ev.doze .ev-t{padding-right:26px}
+.ev.doze .ev-s{color:#4a4030}
+.ev.hoje .ev-tag{color:#b3261e}
+.ev.live.hoje .ev-tag{color:var(--gold-hi)}
+.ev.hoje.doze .ev-tag{color:#b3261e}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+
+/* Botão do site em destaque */
+.site{position:relative;overflow:hidden;padding:20px 14px 20px 16px;border:0;background:linear-gradient(100deg,#a8822f 0%,#d8b660 30%,#f4df9c 50%,#d8b660 70%,#a8822f 100%);color:var(--ink);box-shadow:0 14px 28px -14px rgba(168,130,47,.95)}
+.site::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4s ease-in-out 2.2s infinite;pointer-events:none}
+.site .ic{background:var(--ink);color:var(--gold-hi)}
+.site .t{font-size:18px}
+.site .s{color:rgba(11,11,11,.82);font-weight:600}
+.site .chev{opacity:1}
 
 /* Rodapé */
 .foot{padding:18px 20px calc(22px + env(safe-area-inset-bottom));background:var(--soft);text-align:center;font-size:12px;line-height:1.6;color:var(--muted)}
@@ -160,9 +190,30 @@ ul{list-style:none}
   </header>
 
   <main class="sheet">
+    <section class="agenda" id="agenda" aria-label="Novidades da semana">
+      <a class="ev live" id="evLive" href="#">
+        <span class="ev-tag"><i class="rec"></i><span id="evLiveTag">Live Shop</span></span>
+        <span class="ev-t" id="evLiveT">Sábado, 28/11 · 19h30</span>
+        <span class="ev-s" id="evLiveS">Peças e ofertas ao vivo. Toque e peça o aviso no WhatsApp.</span>
+        <svg class="i ev-go"><use href="#i-chev"/></svg>
+      </a>
+      <a class="ev doze" id="evDoze" href="#">
+        <span class="ev-tag"><span id="evDozeTag">🎈 12 do 12 · dia 12/12</span></span>
+        <span class="ev-t">Estoure o balão e ganhe um brinde</span>
+        <span class="ev-s">Compras a partir de R$ 200 · Frete grátis</span>
+        <svg class="i ev-go"><use href="#i-chev"/></svg>
+      </a>
+    </section>
+
     <a class="btn wa" id="waMain" href="https://wa.me/5531998090981?text=Oi!%20Vim%20pelo%20Instagram%20e%20quero%20ver%20as%20pe%C3%A7as%20%F0%9F%91%91">
       <span class="ic"><svg class="i"><use href="#i-chat"/></svg></span>
       <span class="txt"><span class="t">Quero falar no WhatsApp</span><span class="s">Tire dúvidas, veja as peças e compre de onde estiver</span></span>
+      <svg class="i chev"><use href="#i-chev"/></svg>
+    </a>
+
+    <a class="btn site" href="https://beloestilobh.com.br/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_bio">
+      <span class="ic"><svg class="i"><use href="#i-bag"/></svg></span>
+      <span class="txt"><span class="t">Quero comprar no site</span><span class="s">Compre de onde estiver · Pix ou até 3x sem juros no cartão</span></span>
       <svg class="i chev"><use href="#i-chev"/></svg>
     </a>
 
@@ -178,12 +229,6 @@ ul{list-style:none}
         <li><svg class="i"><use href="#i-check"/></svg>Aviso quando a peça volta</li>
         <li><svg class="i"><use href="#i-check"/></svg>Sorteios e brindes</li>
       </ul>
-    </a>
-
-    <a class="btn site" href="https://beloestilobh.com.br/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_bio">
-      <span class="ic"><svg class="i"><use href="#i-bag"/></svg></span>
-      <span class="txt"><span class="t">Quero comprar no site</span><span class="s">Pix ou até 3x sem juros no cartão</span></span>
-      <svg class="i chev"><use href="#i-chev"/></svg>
     </a>
 
     <a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Santos%20Dumont%2C%20315%20-%20Centro%2C%20Belo%20Horizonte%20-%20MG">
@@ -250,6 +295,9 @@ ul{list-style:none}
   var main = document.getElementById("waMain");
   if (main) main.href = wa("Oi! Vim pelo " + ORIGEM + " e quero ver as peças 👑");
   var site = document.querySelector("a.site");
+  var evL = document.getElementById("evLive"), evD = document.getElementById("evDoze");
+  if (evL) evL.href = wa("Oi! Vim pelo " + ORIGEM + " e quero participar da Live Shop de sábado, 19h30 🔴");
+  if (evD) evD.href = wa("Oi! Vim pelo " + ORIGEM + " e quero saber do 12 do 12 🎈");
   if (site) site.href = "https://beloestilobh.com.br/?utm_source=" + ORIGEM.toLowerCase() + "&utm_medium=bio&utm_campaign=link_bio";
 
   // Contagem no app Belor: visitas e cliques por dia, Instagram x TikTok (aba "Bio" da planilha)
@@ -263,11 +311,39 @@ ul{list-style:none}
   }
   if (!/HeadlessChrome|bot|crawler|spider|facebookexternalhit/i.test(navigator.userAgent)) {
     conta("visitas");
-    [["#waMain", "whats"], ["a.vip", "vip"], ["a.site", "site"], ["a.map", "loja"]].forEach(function (b) {
+    [["#waMain", "whats"], ["#evLive", "whats"], ["#evDoze", "whats"], ["a.vip", "vip"], ["a.site", "site"], ["a.map", "loja"]].forEach(function (b) {
       var el = document.querySelector(b[0]);
       if (el) el.addEventListener("click", function () { conta(b[1]); });
     });
   }
+
+  // Agenda: Live Shop (sáb 28/11, 19h30) e 12 do 12 (12/12). Horário de BH (UTC-3). Cada cartão some sozinho depois.
+  var LIVE_INI = Date.UTC(2026, 10, 28, 22, 30), LIVE_FIM = Date.UTC(2026, 10, 29, 1, 0);
+  var DOZE_INI = Date.UTC(2026, 11, 12, 3, 0), DOZE_FIM = Date.UTC(2026, 11, 13, 3, 0);
+  function tira(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+  function agenda() {
+    var now = Date.now(), br = new Date(now - 3 * 3600 * 1000), dia = dateKey(br);
+    if (evL) {
+      if (now >= LIVE_FIM) tira(evL);
+      else if (now >= LIVE_INI) {
+        evL.classList.add("hoje");
+        document.getElementById("evLiveTag").textContent = "Ao vivo agora";
+        document.getElementById("evLiveT").textContent = "Live Shop rolando";
+        document.getElementById("evLiveS").textContent = "Toque e fale com a gente no WhatsApp para aproveitar.";
+      } else if (dia === "2026-11-28") {
+        evL.classList.add("hoje");
+        document.getElementById("evLiveTag").textContent = "Live Shop · hoje";
+        document.getElementById("evLiveT").textContent = "Hoje, às 19h30";
+      }
+    }
+    if (evD) {
+      if (now >= DOZE_FIM) tira(evD);
+      else if (now >= DOZE_INI) { evD.classList.add("hoje"); document.getElementById("evDozeTag").textContent = "🎈 12 do 12 · é hoje"; }
+    }
+    var ag = document.getElementById("agenda");
+    if (ag && !ag.children.length) tira(ag);
+  }
+  agenda(); setInterval(agenda, 60000);
 
   // Black Friday: 05/11 00:00 até 14/11 23:59 (horário de BH, UTC-3)
   var START = Date.UTC(2026, 10, 5, 3, 0, 0);
